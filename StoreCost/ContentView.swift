@@ -252,7 +252,7 @@ struct ProductDetail: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     if product.imageURL != nil {
-                        SecureRemoteImage(url: product.imageURL, token: token, contentMode: .fit) {
+                        SecureRemoteImage(url: product.imageURL, token: store.authToken, contentMode: .fit) {
                             RoundedRectangle(cornerRadius: 20).fill(.quaternary).overlay(Image(systemName: "shippingbox").font(.largeTitle).foregroundStyle(.secondary))
                         }.frame(maxWidth: .infinity).frame(height: 320).clipShape(RoundedRectangle(cornerRadius: 20))
                     } else {
