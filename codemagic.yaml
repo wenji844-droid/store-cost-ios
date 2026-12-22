@@ -1,0 +1,28 @@
+workflows:
+  ios-store-cost:
+    name: 商品成本助手 iOS
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: development
+        bundle_identifier: com.storecost.helper.ios
+      vars:
+        XCODE_PROJECT: StoreCost.xcodeproj
+        XCODE_SCHEME: StoreCost
+
+    scripts:
+      - name: 设置签名配置
+        script: xcode-project use-profiles
+
+      - name: 构建 IPA
+        script: |
+          xcode-project build-ipa \
+            --project "$CM_BUILD_DIR/$XCODE_PROJECT" \
+            --scheme "$XCODE_SCHEME"
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
